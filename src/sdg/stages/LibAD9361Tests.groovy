@@ -62,9 +62,9 @@ class LibAD9361Tests implements IStage {
                         steps.sh('URI_AD9361="ip:'+ip+'" ctest -T test --no-compress-output -V')
                     }     
                 }
-                gauntEnv.board_results[board] = "LibAD9361 Test Pass (agent: ${steps.env.NODE_NAME})"
+                gauntEnv.board_results["${board} / ${getStageName()}"] = "PASS (agent: ${steps.env.NODE_NAME})"
             }catch(Exception ex){
-                gauntEnv.board_results[board] = "LibAD9361 Test Fail (agent: ${steps.env.NODE_NAME}): ${ex.getMessage()}"
+                gauntEnv.board_results["${board} / ${getStageName()}"] = "FAIL (agent: ${steps.env.NODE_NAME}): ${ex.getMessage()}"
                 steps.unstable("LibAD9361Tests Failed: ${ex.getMessage()}")
             }finally{
                 steps.dir('libad9361-iio/build'){
@@ -74,7 +74,7 @@ class LibAD9361Tests implements IStage {
                 }
             }
         }else{
-            gauntEnv.board_results[board] = "SKIPPED"
+            gauntEnv.board_results["${board} / ${getStageName()}"] = "SKIPPED"
             logger.info("LibAD9361Tests: Skipping board: "+board)
         }
     }
