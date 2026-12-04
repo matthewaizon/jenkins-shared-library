@@ -62,15 +62,9 @@ class LibAD9361Tests implements IStage {
                         steps.sh('URI_AD9361="ip:'+ip+'" ctest -T test --no-compress-output -V')
                     }     
                 }
-<<<<<<< HEAD
                 gauntEnv.board_results[board] = "LibAD9361 Test Pass (agent: ${steps.env.NODE_NAME})"
             }catch(Exception ex){
                 gauntEnv.board_results[board] = "LibAD9361 Test Fail (agent: ${steps.env.NODE_NAME}): ${ex.getMessage()}"
-=======
-                gauntEnv.board_results[board] = "PASS (agent: ${steps.env.NODE_NAME})"
-            }catch(Exception ex){
-                gauntEnv.board_results[board] = "FAIL (agent: ${steps.env.NODE_NAME}): ${ex.getMessage()}"
->>>>>>> 2ce0eb1059469ad9381bb20c276e71f62d408093
                 steps.unstable("LibAD9361Tests Failed: ${ex.getMessage()}")
             }finally{
                 steps.dir('libad9361-iio/build'){
