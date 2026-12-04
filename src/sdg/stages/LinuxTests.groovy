@@ -58,7 +58,7 @@ class LinuxTests implements IStage {
             try{
                 gauntlet.nebula('driver.check-iio-devices --uri="ip:'+ip+'" --board-name='+board, true, true, true)
             }catch(Exception ex) {
-                gauntEnv.board_results["${board} / ${getStageName()} / Check iio device"] = "Linux Test Fail (agent: ${steps.env.NODE_NAME})"
+                gauntEnv.board_results["${board} / ${getStageName()} / Check iio device"] = "Fail (agent: ${steps.env.NODE_NAME})"
                 failed_test = failed_test + "[iio_devices check failed: ${ex.getMessage()}]"
                 missing_devs = Eval.me(ex.getMessage().split('\n').last().split('not found')[1].replaceAll("'\$",""))
                 steps.writeFile(file: board+'_missing_devs.log', text: missing_devs.join("\n"))
@@ -74,7 +74,7 @@ class LinuxTests implements IStage {
                 steps.sh('iio_info --uri=ip:'+ip)
                 gauntlet.nebula("net.check-dmesg --ip='"+ip+"' --board-name="+board)
             }catch(Exception ex) {
-                gauntEnv.board_results["${board} / ${getStageName()} / dmesg error"] = "Linux Test Fail (agent: ${steps.env.NODE_NAME})"
+                gauntEnv.board_results["${board} / ${getStageName()} /Dmesg error"] = "Fail (agent: ${steps.env.NODE_NAME})"
                 failed_test = failed_test + "[dmesg check failed: ${ex.getMessage()}]"
             }
             
@@ -85,12 +85,12 @@ class LinuxTests implements IStage {
                             gauntlet.nebula('update-config board-config serial --board-name='+board)
                             gauntlet.nebula("net.run-diagnostics --ip='"+ip+"' --board-type=rpi --board-name="+board, true, true, true)
                         }catch(Exception ex){
-                            gauntEnv.board_results["${board} / ${getStageName()} / diagnostic error"] = "Linux Test Fail (agent: ${steps.env.NODE_NAME})"
                             gauntlet.nebula("net.run-diagnostics --ip='"+ip+"' --board-name="+board, true, true, true)
                         }
                         steps.archiveArtifacts artifacts: '*_diag_report.tar.bz2', followSymlinks: false, allowEmptyArchive: true
                     }
                 }catch(Exception ex) {
+                    gauntEnv.board_results["${board} / ${getStageName()} / Diagnostic error"] = "Fail (agent: ${steps.env.NODE_NAME})"
                     failed_test = failed_test + " [diagnostics failed: ${ex.getMessage()}]"
                 }
             }
@@ -100,7 +100,7 @@ class LinuxTests implements IStage {
             }
             gauntEnv.board_results["${board} / ${getStageName()} / Overall test"] = "PASS (agent: ${steps.env.NODE_NAME})"
         }catch(Exception ex) {
-            gauntEnv.board_results["${board} / ${getStageName()} / diagnostic error"] = "Linux Test Fail (agent: ${steps.env.NODE_NAME})"
+            gauntEnv.board_results["${board} / ${getStageName()} / Overall test"] = "Fail (agent: ${steps.env.NODE_NAME})"
             throw new NominalException(ex.getMessage())
         }finally{
             // count dmesg errs and warns
