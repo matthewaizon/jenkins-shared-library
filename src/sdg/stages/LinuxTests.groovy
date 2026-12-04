@@ -98,7 +98,7 @@ class LinuxTests implements IStage {
             if(failed_test && !failed_test.allWhitespace){
                 steps.unstable("Linux Tests Failed: ${failed_test}")
             }
-            gauntEnv.board_results["${board} / ${getStageName() / Overall test}"] = "PASS (agent: ${steps.env.NODE_NAME})"
+            gauntEnv.board_results["${board} / ${getStageName()} / Overall test"] = "PASS (agent: ${steps.env.NODE_NAME})"
         }catch(Exception ex) {
             gauntEnv.board_results["${board} / ${getStageName()} / diagnostic error"] = "Linux Test Fail (agent: ${steps.env.NODE_NAME})"
             throw new NominalException(ex.getMessage())
