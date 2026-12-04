@@ -36,6 +36,7 @@ def construct(hdlBranch, linuxBranch, bootPartitionBranch, firmwareVersion, boot
     logger = new Logger(this)
     gauntEnv = stepExecutor.getGauntEnv(hdlBranch, linuxBranch, bootPartitionBranch, firmwareVersion, bootfile_source)
     gauntEnv.agents_online = getOnlineAgents()
+    gauntEnv.board_results = [:]
     if(isDefaultContext){
         gauntEnv.env = env
     }else{
