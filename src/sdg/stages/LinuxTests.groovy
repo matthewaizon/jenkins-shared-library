@@ -74,7 +74,7 @@ class LinuxTests implements IStage {
                 steps.sh('iio_info --uri=ip:'+ip)
                 gauntlet.nebula("net.check-dmesg --ip='"+ip+"' --board-name="+board)
             }catch(Exception ex) {
-                gauntEnv.board_results["${board} / ${getStageName()} /Dmesg error"] = "Fail (agent: ${steps.env.NODE_NAME})"
+                gauntEnv.board_results["${board} / ${getStageName()} / Dmesg error"] = "Fail (agent: ${steps.env.NODE_NAME})"
                 failed_test = failed_test + "[dmesg check failed: ${ex.getMessage()}]"
             }
             

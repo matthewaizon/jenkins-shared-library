@@ -134,7 +134,10 @@ class PyADITests implements IStage {
                 // throw exception if pytest failed
                 if ((statusCode != 5) && (statusCode != 0)){
                 // Ignore error 5 which means no tests were run
+                    gauntEnv.board_results["${board} / ${getStageName()}"] = "FAIL (agent: ${steps.env.NODE_NAME})"
                     steps.unstable("PyADITests Failed")
+                } else {
+                    gauntEnv.board_results["${board} / ${getStageName()}"] = "PASS (agent: ${steps.env.NODE_NAME})"
                 }                
             }
         }

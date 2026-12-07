@@ -95,8 +95,10 @@ class UpdateBOOTFiles implements IStage {
                         }
                     }
                     //get git sha properties of files
+                    gauntEnv.board_results["${board} / ${getStageName()} / Download Boot Files"] = "PASS (agent: ${steps.env.NODE_NAME})"
                     gauntlet.get_gitsha(board)
                 }catch(Exception ex){
+                    gauntEnv.board_results["${board} / ${getStageName()} / Download Boot Files"] = "FAIL (agent: ${steps.env.NODE_NAME})"
                     throw new Exception('Downloader error: '+ ex.getMessage()) 
                 }
 
@@ -137,6 +139,7 @@ class UpdateBOOTFiles implements IStage {
                     }
                 }
 
+                gauntEnv.board_results["${board} / ${getStageName()} / Update Boot Files"] = "PASS (agent: ${steps.env.NODE_NAME})"
                 gauntlet.set_elastic_field(board, 'uboot_reached', 'True')
                 gauntlet.set_elastic_field(board, 'kernel_started', 'True')
                 gauntlet.set_elastic_field(board, 'linux_prompt_reached', 'True')
@@ -150,7 +153,7 @@ class UpdateBOOTFiles implements IStage {
                 }
             }
         }catch(Exception ex){
-
+            gauntEnv.board_results["${board} / ${getStageName()} / Update Boot Files"] = "FAIL (agent: ${steps.env.NODE_NAME})"
             def is_nominal_exception = false
             if (ex.getMessage().contains('u-boot not reached')){
                 gauntlet.set_elastic_field(board, 'uboot_reached', 'False')
