@@ -47,6 +47,7 @@ class UpdateBOOTFiles implements IStage {
     void stageSteps(Gauntlet gauntlet, String board, String ml_bootbin_case){
         def logger = gauntlet.logger
         def gauntEnv = gauntlet.gauntEnv
+        def steps = gauntlet.stepExecutor
         logger.info("Running ${getStageName()} for ${board}")
         try{
             def boolean trxPluto = gauntEnv.docker_args.contains("MATLAB") && (board=="pluto")
@@ -105,7 +106,7 @@ class UpdateBOOTFiles implements IStage {
                 if(gauntEnv.toolbox_generated_bootbin) {
                     logger.info("Replace bootbin with one generated from toolbox")
                     // Get list of files in ml_bootbins folder
-                    def ml_bootfiles = sh (script: "ls   ml_bootbins", returnStdout: true).trim()
+                    def ml_bootfiles = steps.sh (script: "ls   ml_bootbins", returnStdout: true).trim()
                     logger.info("ml_bootfiles: " + ml_bootfiles)
                     // Filter bootbin for specific case (rx,tx,rxtx)
                     def found = false;
@@ -116,7 +117,7 @@ class UpdateBOOTFiles implements IStage {
                         if (bootfile.contains(board) && bootfile.contains("_"+ml_bootbin_case+"_BOOT.BIN")) {
                             // Copy bootbin to outs folder
                             logger.info("Copy " + bootfile + " to outs folder")
-                            sh "cp ml_bootbins/${bootfile} outs/BOOT.BIN"
+                            steps.sh "cp ml_bootbins/${bootfile} outs/BOOT.BIN"
                             found = true;
                             break
                         }
@@ -188,7 +189,7 @@ class UpdateBOOTFiles implements IStage {
             if (gauntEnv.send_results){
                 gauntlet.set_elastic_field(board, 'last_failing_stage', 'UpdateBOOTFiles')
                 gauntlet.set_elastic_field(board, 'last_failing_stage_failure', failing_msg)
-                stage_library('SendResults').call(this, board)
+                gauntlet.stage_library('SendResults').call(gauntlet, board)
             }
             if (is_nominal_exception)
                 throw new NominalException('UpdateBOOTFiles failed: '+ ex.getMessage())
