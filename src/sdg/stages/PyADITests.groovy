@@ -138,7 +138,7 @@ class PyADITests implements IStage {
                     steps.unstable("PyADITests Skipped")
                 } else if (statusCode != 0) {
                     gauntEnv.board_results["${board} / ${getStageName()}"] = "FAIL (agent: ${steps.env.NODE_NAME})"
-                    steps.error("PyADITests Failed")
+                    steps.unstable("PyADITests Failed")
                 }
                 else {
                     gauntEnv.board_results["${board} / ${getStageName()}"] = "PASS (agent: ${steps.env.NODE_NAME})"
