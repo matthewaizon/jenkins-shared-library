@@ -40,7 +40,6 @@ class PyADITests implements IStage {
         logger.info("Running ${getStageName()} for ${board}")
         try
         {
-            //def ip = nebula('uart.get-ip')
             def ip;
             def serial;
             def baudrate;
@@ -49,10 +48,12 @@ class PyADITests implements IStage {
             def pytest_attachment = null
             logger.info('IP: ' + ip)
             // temporarily get pytest-libiio from another source
-            gauntlet.run_i('git clone -b "' + gauntEnv.pytest_libiio_branch + '" ' + gauntEnv.pytest_libiio_repo, true)
-            steps.dir('pytest-libiio'){
-                gauntlet.run_i('pip3 install .', true)
-            }
+            // gauntlet.run_i('git clone -b "' + gauntEnv.pytest_libiio_branch + '" ' + gauntEnv.pytest_libiio_repo, true)
+            // steps.dir('pytest-libiio'){
+            //     gauntlet.run_i('pip3 install .', true)
+            // }
+            gauntlet.run_i('pip3 install pytest-libiio==0.0.27', true)
+            gauntlet.run_i('pip3 show pytest-libiio', true)
             //install libad9361 python bindings
             try{
                 steps.sh 'python3 -c "import ad9361"'
