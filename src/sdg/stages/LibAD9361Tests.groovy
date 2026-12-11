@@ -64,7 +64,7 @@ class LibAD9361Tests implements IStage {
                 }
                 gauntEnv.board_results["${board} / ${getStageName()}"] = "PASS (agent: ${steps.env.NODE_NAME})"
             }catch(Exception ex){
-                gauntEnv.board_results["${board} / ${getStageName()}"] = "FAIL (agent: ${steps.env.NODE_NAME}): ${ex.getMessage()}"
+                gauntEnv.board_results["${board} / ${getStageName()}"] = "FAIL (agent: ${steps.env.NODE_NAME})"
                 steps.unstable("LibAD9361Tests Failed: ${ex.getMessage()}")
             }finally{
                 steps.dir('libad9361-iio/build'){
